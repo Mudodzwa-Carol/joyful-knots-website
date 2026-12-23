@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Test payment complete | Joyful Knots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --ember: #C94B1A; --tangerine: #E8722A; --gold: #E8A830;
+    --blush: #F2C4A0; --dusk: #8B2E0F; --midnight: #1A0D06;
+    --cream: #FDF6EE; --warm-white: #FAF0E6;
+    --text-dark: #1A0D06; --text-mid: #5C3520;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --display: 'Bebas Neue', sans-serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--header-h, 6rem); }
+  body { background: var(--cream); color: var(--text-dark); font-family: var(--sans); font-size: 16px; line-height: 1.6; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* DEMO BANNER + FIXED HEADER */
+  .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 200; }
+  .demo-banner { background: var(--midnight); color: var(--blush); text-align: center; font-family: var(--sans); font-size: 0.74rem; font-weight: 400; letter-spacing: 0.04em; line-height: 1.45; padding: 0.45rem 1rem; }
+  .demo-banner::before { content: '\2726'; color: var(--gold); margin-right: 0.5rem; }
+
+  /* NAV */
+  nav { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 3rem; background: rgba(253,246,238,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,75,26,0.15); }
+  .nav-logo { font-family: var(--display); font-size: 1.6rem; letter-spacing: 0.08em; color: var(--ember); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+  .nav-links a { font-family: var(--sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--text-mid); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ember); }
+  .nav-links a.cart-btn { background: var(--ember); color: var(--cream); padding: 0.5rem 1.4rem; display: flex; align-items: center; gap: 0.5rem; transition: background 0.2s; }
+  .nav-links a.cart-btn:hover { background: var(--dusk); color: var(--cream); }
+  .cart-count { background: var(--gold); color: var(--midnight); width: 1.3rem; height: 1.3rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; }
+
+  /* RESULT CARD */
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: calc(var(--header-h, 5rem) + 3rem) 1.5rem 4rem; }
+  .result-card { background: var(--warm-white); max-width: 560px; width: 100%; padding: 3rem 2.5rem; text-align: center; box-shadow: 14px 14px 0 var(--dusk); }
+  .result-mark { width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--ember); color: var(--cream); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 2rem; margin: 0 auto 1.5rem; }
+  .result-eyebrow { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--tangerine); margin-bottom: 0.6rem; }
+  .result-title { font-family: var(--display); font-size: clamp(2.6rem, 6vw, 3.8rem); letter-spacing: 0.03em; line-height: 0.95; color: var(--midnight); margin-bottom: 1.2rem; }
+  .result-text { font-family: var(--serif); font-size: 1.25rem; font-weight: 300; color: var(--text-mid); line-height: 1.7; margin-bottom: 2rem; }
+  .btn-primary { background: var(--midnight); color: var(--cream); padding: 0.9rem 2.2rem; font-family: var(--sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; display: inline-block; transition: background 0.25s, transform 0.2s; }
+  .btn-primary:hover { background: var(--dusk); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer { background: var(--midnight); padding: 3rem 4rem 2rem; }
+  .footer-bottom-only { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; font-family: var(--sans); font-size: 0.75rem; color: rgba(253,246,238,0.35); }
+  .footer-bottom-only a { color: var(--gold); text-decoration: none; }
+  .footer-nav-links { display: flex; gap: 2rem; list-style: none; margin-bottom: 2rem; flex-wrap: wrap; }
+  .footer-nav-links a { font-family: var(--sans); font-size: 0.78rem; color: rgba(253,246,238,0.5); text-decoration: none; transition: color 0.2s; letter-spacing: 0.08em; }
+  .footer-nav-links a:hover { color: var(--gold); }
+  .footer-logo { font-family: var(--display); font-size: 2rem; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 1.5rem; display: block; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+<div class="demo-banner" role="note">Demo shop: checkout runs in PayFast test mode. No real payments or orders.</div>
+<nav>
+  <a class="nav-logo" href="index.html">JOYFUL KNOTS</a>
+  <ul class="nav-links">
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="index.html#winter">Winter Edit</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#bulk">Bulk Orders</a></li>
+    <li><a class="cart-btn" href="shop.html" aria-label="Go to your cart in the shop">🛒 Cart <span class="cart-count" id="cartCount">0</span></a></li>
+  </ul>
+</nav>
+</header>
+
+<main>
+  <div class="result-card">
+    <div class="result-mark" aria-hidden="true">✓</div>
+    <p class="result-eyebrow">PayFast test mode</p>
+    <h1 class="result-title">TEST PAYMENT COMPLETE</h1>
+    <p class="result-text">Test payment complete. This was a demo, so no order was placed and nothing will be shipped.</p>
+    <a class="btn-primary" href="shop.html">Back to the shop</a>
+  </div>
+</main>
+
+<footer>
+  <a class="footer-logo" href="index.html">JOYFUL KNOTS</a>
+  <ul class="footer-nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop All</a></li>
+    <li><a href="index.html#winter">Winter Edit</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#bulk">Bulk Orders</a></li>
+    <li><a href="#">Care Guide</a></li>
+    <li><a href="#">Returns Policy</a></li>
+  </ul>
+  <div class="footer-bottom-only">
+    <span>© 2024 Joyful Knots. All rights reserved.</span>
+    <span>Handcrafted with love · <a href="#">Privacy Policy</a></span>
+  </div>
+</footer>
+
+<script>
+  // Same storage key as shop.html
+  var CART_KEY = 'jk_cart_v1';
+  var CLEAR_CART = true;
+
+  (function () {
+    var header = document.getElementById('siteHeader');
+    function setHeaderHeight() {
+      document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+    }
+    setHeaderHeight();
+    window.addEventListener('resize', setHeaderHeight);
+    if (window.ResizeObserver) new ResizeObserver(setHeaderHeight).observe(header);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHeaderHeight);
+  })();
+
+  // Demo only: this page clears the saved cart. A real shop would only clear it after the server confirms the payment, not just because someone opened this page.
+  (function () {
+    var count = 0;
+    try {
+      if (CLEAR_CART) {
+        localStorage.removeItem(CART_KEY);
+      } else {
+        var saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+        if (Array.isArray(saved)) {
+          saved.forEach(function (i) { count += Math.max(0, parseInt(i && i.qty, 10) || 0); });
+        }
+      }
+    } catch (e) { /* storage blocked: nothing to clear or count */ }
+    document.getElementById('cartCount').textContent = count;
+  })();
+</script>
+</body>
+</html>

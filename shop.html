@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | Joyful Knots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --ember: #C94B1A; --tangerine: #E8722A; --gold: #E8A830;
+    --blush: #F2C4A0; --dusk: #8B2E0F; --midnight: #1A0D06;
+    --cream: #FDF6EE; --warm-white: #FAF0E6;
+    --text-dark: #1A0D06; --text-mid: #5C3520;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --display: 'Bebas Neue', sans-serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--text-dark); font-family: var(--sans); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 3rem; background: rgba(253,246,238,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,75,26,0.15); }
+  .nav-logo { font-family: var(--display); font-size: 1.6rem; letter-spacing: 0.08em; color: var(--ember); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+  .nav-links a { font-family: var(--sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--text-mid); transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--ember); }
+  .cart-btn { background: var(--ember); color: var(--cream) !important; padding: 0.5rem 1.4rem; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; border: none; font-family: var(--sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; transition: background 0.2s; position: relative; }
+  .cart-btn:hover { background: var(--dusk); }
+  .cart-count { background: var(--gold); color: var(--midnight); width: 1.3rem; height: 1.3rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; }
+
+  /* SHOP HEADER */
+  .shop-header { padding: calc(var(--header-h, 5rem) + 4rem) 4rem 3rem; background: var(--cream); border-bottom: 1px solid rgba(201,75,26,0.12); }
+  .shop-header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; }
+  .shop-eyebrow { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--tangerine); margin-bottom: 0.6rem; }
+  .shop-title { font-family: var(--display); font-size: clamp(3rem,5vw,5rem); letter-spacing: 0.03em; line-height: 0.9; color: var(--midnight); }
+
+  /* FILTER BAR */
+  .filter-bar { background: var(--warm-white); border-bottom: 1px solid rgba(201,75,26,0.12); padding: 1rem 4rem; position: sticky; top: var(--header-h, 68px); z-index: 150; }
+  .filter-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  .filter-label { font-family: var(--sans); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-mid); margin-right: 0.5rem; }
+  .filter-btn { padding: 0.45rem 1.2rem; border: 1.5px solid rgba(201,75,26,0.25); background: transparent; font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-mid); cursor: pointer; transition: all 0.2s; }
+  .filter-btn:hover { border-color: var(--ember); color: var(--ember); }
+  .filter-btn.active { background: var(--ember); border-color: var(--ember); color: var(--cream); }
+
+  /* SHOP GRID */
+  .shop-main { max-width: 1200px; margin: 0 auto; padding: 3rem 4rem 6rem; }
+  .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+
+  /* PRODUCT CARD */
+  .product-card { display: flex; flex-direction: column; background: var(--warm-white); cursor: pointer; transition: transform 0.3s ease; }
+  .product-card:hover { transform: translateY(-4px); }
+  .product-card.hidden { display: none; }
+  .product-img { aspect-ratio: 3/4; position: relative; overflow: hidden; }
+  .product-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+  .product-card:hover .product-img img { transform: scale(1.05); }
+  .product-badge { position: absolute; top: 1rem; left: 1rem; background: var(--gold); color: var(--midnight); padding: 0.25rem 0.6rem; font-family: var(--sans); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+  .product-badge.new { background: var(--ember); color: var(--cream); }
+  .product-info { padding: 1.2rem 1.4rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
+  .product-category { font-family: var(--sans); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--tangerine); margin-bottom: 0.3rem; }
+  .product-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--midnight); margin-bottom: 0.2rem; line-height: 1.2; }
+  .product-desc { font-family: var(--serif); font-size: 0.88rem; font-style: italic; color: var(--text-mid); font-weight: 300; margin-bottom: 1rem; flex: 1; }
+  .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .product-price { font-family: var(--display); font-size: 1.4rem; letter-spacing: 0.04em; color: var(--ember); }
+  .add-to-cart { background: var(--midnight); color: var(--cream); border: none; padding: 0.6rem 1.2rem; font-family: var(--sans); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, transform 0.15s; white-space: nowrap; }
+  .add-to-cart:hover { background: var(--ember); transform: translateY(-1px); }
+  .add-to-cart.added { background: var(--dusk); }
+
+  /* COLOUR SWATCHES */
+  .colour-options { display: flex; gap: 0.4rem; margin-bottom: 0.8rem; }
+  .swatch { width: 1rem; height: 1rem; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.6); cursor: pointer; transition: transform 0.2s; }
+  .swatch:hover { transform: scale(1.25); }
+
+  /* CART SIDEBAR */
+  .cart-overlay { position: fixed; inset: 0; background: rgba(26,13,6,0.5); z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-sidebar { position: fixed; top: 0; right: 0; bottom: 0; width: 420px; background: var(--cream); z-index: 400; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94); display: flex; flex-direction: column; box-shadow: -8px 0 32px rgba(26,13,6,0.15); }
+  .cart-sidebar.open { transform: translateX(0); }
+  .cart-header { padding: 1.8rem 2rem 1.4rem; border-bottom: 1px solid rgba(201,75,26,0.15); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .cart-title { font-family: var(--display); font-size: 1.8rem; letter-spacing: 0.05em; color: var(--midnight); }
+  .cart-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--text-mid); padding: 0.3rem; transition: color 0.2s; }
+  .cart-close:hover { color: var(--ember); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 1.5rem 2rem; }
+  .cart-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; }
+  .cart-empty p { font-family: var(--serif); font-size: 1.1rem; font-style: italic; color: var(--text-mid); font-weight: 300; margin-top: 1rem; }
+  .cart-empty-icon { font-size: 3rem; opacity: 0.3; }
+  .cart-item { display: flex; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid rgba(201,75,26,0.1); align-items: flex-start; }
+  .cart-item-thumb { width: 64px; height: 64px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-family: var(--serif); font-size: 1rem; font-weight: 600; color: var(--midnight); }
+  .cart-item-meta { font-family: var(--sans); font-size: 0.72rem; color: var(--text-mid); margin-top: 0.1rem; }
+  .cart-item-controls { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.6rem; }
+  .qty-btn { background: none; border: 1.5px solid rgba(201,75,26,0.25); width: 1.6rem; height: 1.6rem; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.9rem; color: var(--text-mid); transition: all 0.15s; }
+  .qty-btn:hover { border-color: var(--ember); color: var(--ember); }
+  .qty-display { font-family: var(--sans); font-size: 0.85rem; font-weight: 500; min-width: 1.5rem; text-align: center; }
+  .cart-item-price { font-family: var(--display); font-size: 1.2rem; letter-spacing: 0.04em; color: var(--ember); flex-shrink: 0; }
+  .remove-btn { background: none; border: none; cursor: pointer; color: rgba(201,75,26,0.4); font-size: 0.75rem; margin-left: 0.5rem; transition: color 0.2s; padding: 0.2rem; }
+  .remove-btn:hover { color: var(--ember); }
+  .cart-footer { padding: 1.5rem 2rem 2rem; border-top: 1px solid rgba(201,75,26,0.15); flex-shrink: 0; background: var(--warm-white); }
+  .cart-totals { margin-bottom: 1.2rem; }
+  .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0; }
+  .cart-row-label { font-family: var(--sans); font-size: 0.78rem; color: var(--text-mid); }
+  .cart-row-val { font-family: var(--sans); font-size: 0.88rem; color: var(--midnight); font-weight: 500; }
+  .cart-total-row { border-top: 1px solid rgba(201,75,26,0.2); padding-top: 0.8rem; margin-top: 0.5rem; }
+  .cart-total-label { font-family: var(--sans); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--midnight); }
+  .cart-total-val { font-family: var(--display); font-size: 1.8rem; letter-spacing: 0.04em; color: var(--ember); }
+  .checkout-btn { width: 100%; padding: 1rem; background: var(--ember); color: var(--cream); border: none; font-family: var(--sans); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; transition: background 0.25s; margin-bottom: 0.8rem; }
+  .checkout-btn:hover { background: var(--dusk); }
+  .checkout-btn:disabled { background: rgba(201,75,26,0.35); cursor: not-allowed; }
+  .payfast-note { display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-family: var(--sans); font-size: 0.7rem; color: var(--text-mid); text-align: center; }
+  .payfast-logo { font-family: var(--display); font-size: 0.85rem; letter-spacing: 0.05em; color: #0070ba; }
+
+  /* CHECKOUT MODAL */
+  .checkout-overlay { position: fixed; inset: 0; background: rgba(26,13,6,0.7); z-index: 500; display: none; align-items: center; justify-content: center; padding: 2rem; }
+  .checkout-overlay.open { display: flex; }
+  .checkout-modal { background: var(--cream); width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; padding: 2.5rem; position: relative; }
+  .checkout-modal-title { font-family: var(--display); font-size: 2rem; letter-spacing: 0.05em; color: var(--midnight); margin-bottom: 0.3rem; }
+  .checkout-modal-sub { font-family: var(--serif); font-size: 0.95rem; font-style: italic; color: var(--text-mid); margin-bottom: 2rem; font-weight: 300; }
+  .modal-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--text-mid); }
+  .modal-close:hover { color: var(--ember); }
+  .form-section-title { font-family: var(--sans); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--tangerine); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(201,75,26,0.15); }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-family: var(--sans); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-mid); margin-bottom: 0.35rem; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.7rem 0.9rem; border: 1.5px solid rgba(201,75,26,0.25); background: var(--warm-white); font-family: var(--sans); font-size: 0.9rem; color: var(--midnight); outline: none; transition: border-color 0.2s; appearance: none; border-radius: 0; }
+  .form-group input:focus, .form-group select:focus { border-color: var(--ember); }
+  .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8rem; }
+  .order-summary { background: var(--warm-white); padding: 1.2rem; margin: 1.5rem 0; }
+  .order-summary-title { font-family: var(--sans); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-mid); margin-bottom: 0.8rem; }
+  .summary-item { display: flex; justify-content: space-between; font-family: var(--sans); font-size: 0.82rem; color: var(--text-mid); padding: 0.2rem 0; }
+  .summary-total { display: flex; justify-content: space-between; border-top: 1px solid rgba(201,75,26,0.2); padding-top: 0.7rem; margin-top: 0.4rem; }
+  .summary-total span:first-child { font-family: var(--sans); font-size: 0.82rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--midnight); }
+  .summary-total span:last-child { font-family: var(--display); font-size: 1.4rem; color: var(--ember); letter-spacing: 0.04em; }
+  .payfast-btn { width: 100%; padding: 1.1rem; background: #0070ba; color: #fff; border: none; font-family: var(--sans); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: 0.8rem; }
+  .payfast-btn:hover { background: #005a96; }
+  .secure-note { text-align: center; font-family: var(--sans); font-size: 0.7rem; color: var(--text-mid); margin-top: 0.8rem; display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
+  .divider { text-align: center; font-family: var(--serif); font-size: 0.88rem; font-style: italic; color: var(--text-mid); margin: 1rem 0; position: relative; }
+  .divider::before, .divider::after { content: ''; position: absolute; top: 50%; width: 35%; height: 1px; background: rgba(201,75,26,0.15); }
+  .divider::before { left: 0; } .divider::after { right: 0; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--midnight); color: var(--cream); padding: 0.9rem 2rem; border-left: 3px solid var(--gold); font-family: var(--sans); font-size: 0.88rem; z-index: 600; opacity: 0; transition: all 0.35s ease; pointer-events: none; white-space: nowrap; }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* FOOTER */
+  footer { background: var(--midnight); padding: 3rem 4rem 2rem; }
+  .footer-bottom-only { display: flex; justify-content: space-between; align-items: center; font-family: var(--sans); font-size: 0.75rem; color: rgba(253,246,238,0.35); }
+  .footer-bottom-only a { color: var(--gold); text-decoration: none; }
+  .footer-nav-links { display: flex; gap: 2rem; list-style: none; margin-bottom: 2rem; flex-wrap: wrap; }
+  .footer-nav-links a { font-family: var(--sans); font-size: 0.78rem; color: rgba(253,246,238,0.5); text-decoration: none; transition: color 0.2s; letter-spacing: 0.08em; }
+  .footer-nav-links a:hover { color: var(--gold); }
+  .footer-logo { font-family: var(--display); font-size: 2rem; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 1.5rem; display: block; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .products-grid .product-card { animation: fadeUp 0.5s ease both; }
+
+  /* Gradient backgrounds per category */
+  .bg-hats-1 { background: linear-gradient(145deg, #E8A830, #C94B1A); }
+  .bg-hats-2 { background: linear-gradient(145deg, #E8722A, #8B2E0F); }
+  .bg-hats-3 { background: linear-gradient(145deg, #F2C4A0, #E8722A); }
+  .bg-hats-4 { background: linear-gradient(145deg, #C94B1A, #5C1A08); }
+  .bg-hats-5 { background: linear-gradient(145deg, #E8A830, #8B2E0F); }
+  .bg-bags-1 { background: linear-gradient(145deg, #D4845A, #8B2E0F); }
+  .bg-bags-2 { background: linear-gradient(145deg, #C94B1A, #3D1A0A); }
+  .bg-bags-3 { background: linear-gradient(145deg, #E8722A, #C94B1A); }
+  .bg-scrunch-1 { background: linear-gradient(145deg, #F2C4A0, #E8722A); }
+  .bg-scrunch-2 { background: linear-gradient(145deg, #E8A830, #C94B1A); }
+  .bg-scrunch-3 { background: linear-gradient(145deg, #F2C4A0, #D4845A); }
+
+  /* DEMO BANNER + FIXED HEADER (banner and nav share one fixed block; JS keeps --header-h in sync) */
+  html { scroll-padding-top: var(--header-h, 6rem); }
+  .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 200; }
+  .demo-banner { background: var(--midnight); color: var(--blush); text-align: center; font-family: var(--sans); font-size: 0.74rem; font-weight: 400; letter-spacing: 0.04em; line-height: 1.45; padding: 0.45rem 1rem; }
+  .demo-banner::before { content: '\2726'; color: var(--gold); margin-right: 0.5rem; }
+
+  /* CUSTOM ORDERS NOTE */
+  .custom-note { margin-top: 4rem; padding: 2.5rem; background: var(--warm-white); border-left: 4px solid var(--tangerine); text-align: center; }
+  .custom-note-eyebrow { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--tangerine); margin-bottom: 0.4rem; }
+  .custom-note-text { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; color: var(--text-mid); margin-bottom: 1rem; }
+  .custom-note-link { font-family: var(--sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ember); text-decoration: none; border-bottom: 1.5px solid var(--ember); padding-bottom: 2px; }
+  .custom-note-link:hover { color: var(--dusk); border-color: var(--dusk); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="site-header" id="siteHeader">
+<div class="demo-banner" role="note">Demo shop: checkout runs in PayFast test mode. No real payments or orders.</div>
+<nav>
+  <a class="nav-logo" href="index.html">JOYFUL KNOTS</a>
+  <ul class="nav-links">
+    <li><a href="shop.html" class="active">Shop</a></li>
+    <li><a href="index.html#hats">Hat Edit</a></li>
+    <li><a href="index.html#custom">Custom Orders</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#bulk">Bulk Orders</a></li>
+    <li>
+      <button class="cart-btn" onclick="toggleCart()" aria-label="Open cart">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </li>
+  </ul>
+</nav>
+</header>
+
+<!-- SHOP HEADER -->
+<div class="shop-header">
+  <div class="shop-header-inner">
+    <div>
+      <p class="shop-eyebrow">The Full Edit</p>
+      <h1 class="shop-title">SHOP<br>ALL</h1>
+    </div>
+    <p style="font-family:var(--serif); font-size:1.1rem; font-style:italic; color:var(--text-mid); font-weight:300; max-width:340px; text-align:right;">Each piece handcrafted to order. Pick your favourite, choose your colour, and we'll do the rest.</p>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('hats', this)">Hats</button>
+    <button class="filter-btn" onclick="filterProducts('bags', this)">Bags</button>
+    <button class="filter-btn" onclick="filterProducts('scrunchies', this)">Scrunchies</button>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="shop-main">
+  <div class="products-grid" id="productsGrid">
+
+    <!-- SOFT-EDGE BUCKET HAT -->
+    <div class="product-card" data-category="hats" data-id="soft-edge-bucket-hat" data-name="Soft-edge Bucket Hat" data-price="200">
+      <div class="product-img">
+        <img src="images/buckhat1.jpg" alt="Pink and white striped crochet bucket hat held up outdoors" width="750" height="1000" loading="lazy">
+      </div>
+      <div class="product-info">
+        <p class="product-category">Hats</p>
+        <p class="product-name">Soft-edge Bucket Hat</p>
+        <p class="product-desc">A crochet bucket hat with a soft, rounded edge. Hand crocheted to order.</p>
+        <div class="product-bottom">
+          <span class="product-price">R200</span>
+          <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RUFFLE HAT (SMALL RUFFLES) -->
+    <div class="product-card" data-category="hats" data-id="ruffle-hat-small" data-name="Ruffle Hat (Small Ruffles)" data-price="220">
+      <div class="product-img">
+        <img src="images/ruffhat1.jpg" alt="Green crochet bucket hat with a small ruffled brim, worn outdoors" width="750" height="1000" loading="lazy">
+      </div>
+      <div class="product-info">
+        <p class="product-category">Hats</p>
+        <p class="product-name">Ruffle Hat (Small Ruffles)</p>
+        <p class="product-desc">A crochet hat with a small ruffled brim. Hand crocheted to order.</p>
+        <div class="product-bottom">
+          <span class="product-price">R220</span>
+          <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- SLOUCHY BEANIE -->
+    <div class="product-card" data-category="hats" data-id="slouchy-beanie" data-name="Slouchy Beanie" data-price="180">
+      <div class="product-img">
+        <img src="images/slouchyhat2.jpg" alt="Woman wearing a red slouchy crochet beanie" width="750" height="1000" loading="lazy">
+      </div>
+      <div class="product-info">
+        <p class="product-category">Hats</p>
+        <p class="product-name">Slouchy Beanie</p>
+        <p class="product-desc">A relaxed, slouchy crochet beanie. Hand crocheted to order.</p>
+        <div class="product-bottom">
+          <span class="product-price">R180</span>
+          <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAT BEANIE -->
+    <div class="product-card" data-category="hats" data-id="cat-beanie" data-name="Cat Beanie" data-price="150">
+      <div class="product-img">
+        <img src="images/IMG_2635.jpg" alt="Pink and white striped crochet beanie next to a black and white one" width="750" height="1000" loading="lazy">
+      </div>
+      <div class="product-info">
+        <p class="product-category">Hats</p>
+        <p class="product-name">Cat Beanie</p>
+        <p class="product-desc">Our striped cat beanie. Hand crocheted to order.</p>
+        <div class="product-bottom">
+          <span class="product-price">R150</span>
+          <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- THE LOAF BAG MINI -->
+    <div class="product-card" data-category="bags" data-id="loaf-bag-mini" data-name="The Loaf Bag Mini" data-price="300">
+      <div class="product-img">
+        <img src="images/bag1.jpg" alt="Burgundy crochet mini bag with a top handle and a drawstring bow" width="750" height="1000" loading="lazy">
+      </div>
+      <div class="product-info">
+        <p class="product-category">Bags</p>
+        <p class="product-name">The Loaf Bag Mini</p>
+        <p class="product-desc">A mini crochet bag with a top handle. Hand crocheted to order.</p>
+        <div class="product-bottom">
+          <span class="product-price">R300</span>
+          <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- THE CHUNKY HANDBAG -->
+    <div class="product-card" data-category="bags" data-id="chunky-handbag" data-name="The Chunky Handbag" data-price="450">
+      <div class="product-img">
+        <img src="images/IMG_2632.jpg" alt="Pink chunky handbag made with thick yarn and small white bows" width="750" height="1000" loading="lazy">
+      </div>
+      <div class="product-info">
+        <p class="product-category">Bags</p>
+        <p class="product-name">The Chunky Handbag</p>
+        <p class="product-desc">A handbag in thick, chunky yarn, finished with little bows. Hand crocheted to order.</p>
+        <div class="product-bottom">
+          <span class="product-price">R450</span>
+          <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHUNKY SCRUNCHIE (MINI) -->
+    <div class="product-card" data-category="scrunchies" data-id="chunky-scrunchie-mini" data-name="Chunky Scrunchie (Mini)" data-price="50">
+      <div class="product-img">
+        <img src="images/pinkscrunchie.jpg" alt="Hand wearing a bright pink chunky crochet scrunchie on the wrist" width="750" height="1000" loading="lazy">
+      </div>
+      <div class="product-info">
+        <p class="product-category">Scrunchies</p>
+        <p class="product-name">Chunky Scrunchie (Mini)</p>
+        <p class="product-desc">A mini scrunchie in thick, chunky yarn. Hand crocheted to order.</p>
+        <div class="product-bottom">
+          <span class="product-price">R50</span>
+          <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VELVET SCRUNCHIE (SMALL) -->
+    <div class="product-card" data-category="scrunchies" data-id="velvet-scrunchie-small" data-name="Velvet Scrunchie (Small)" data-price="25">
+      <div class="product-img">
+        <img src="images/IMG_2624.jpg" alt="Hand wearing a small pink velvet scrunchie on the wrist" width="750" height="1000" loading="lazy">
+      </div>
+      <div class="product-info">
+        <p class="product-category">Scrunchies</p>
+        <p class="product-name">Velvet Scrunchie (Small)</p>
+        <p class="product-desc">A small scrunchie in soft velvet yarn. Hand crocheted to order.</p>
+        <div class="product-bottom">
+          <span class="product-price">R25</span>
+          <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+  <div class="custom-note">
+    <p class="custom-note-eyebrow">Custom Orders</p>
+    <p class="custom-note-text">Do not see what you are after? We take custom orders too.</p>
+    <a class="custom-note-link" href="index.html#custom">See what we have made before</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a class="footer-logo" href="index.html">JOYFUL KNOTS</a>
+  <ul class="footer-nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop All</a></li>
+    <li><a href="index.html#hats">Hat Edit</a></li>
+    <li><a href="index.html#custom">Custom Orders</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#bulk">Bulk Orders</a></li>
+    <li><a href="#">Care Guide</a></li>
+    <li><a href="#">Returns Policy</a></li>
+  </ul>
+  <div class="footer-bottom-only">
+    <span>© 2024 Joyful Knots. All rights reserved.</span>
+    <span>Handcrafted with love · <a href="#">Privacy Policy</a></span>
+  </div>
+</footer>
+
+<!-- CART OVERLAY + SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar" aria-label="Shopping cart">
+  <div class="cart-header">
+    <h2 class="cart-title">YOUR CART</h2>
+    <button class="cart-close" onclick="toggleCart()" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <span class="cart-empty-icon">🧶</span>
+      <p>Your cart is empty.<br>Add something beautiful.</p>
+    </div>
+    <div id="cartList"></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-totals">
+      <div class="cart-row">
+        <span class="cart-row-label">Subtotal</span>
+        <span class="cart-row-val" id="cartSubtotal">R0</span>
+      </div>
+      <div class="cart-row">
+        <span class="cart-row-label">Shipping</span>
+        <span class="cart-row-val">Calculated at checkout</span>
+      </div>
+      <div class="cart-row cart-total-row">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-val" id="cartTotal">R0</span>
+      </div>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout →</button>
+    <p class="payfast-note">🔒 Test checkout via <span class="payfast-logo">PayFast</span> sandbox</p>
+  </div>
+</aside>
+
+<!-- CHECKOUT MODAL -->
+<div class="checkout-overlay" id="checkoutOverlay">
+  <div class="checkout-modal">
+    <button class="modal-close" onclick="closeCheckout()" aria-label="Close">✕</button>
+    <h2 class="checkout-modal-title">CHECKOUT</h2>
+    <p class="checkout-modal-sub">Demo checkout: you'll be sent to the PayFast sandbox. No real payment is taken.</p>
+
+    <p class="form-section-title">Contact Information</p>
+    <div class="form-row-2">
+      <div class="form-group"><label for="c-first">First Name</label><input type="text" id="c-first" placeholder="Amara"></div>
+      <div class="form-group"><label for="c-last">Last Name</label><input type="text" id="c-last" placeholder="Dlamini"></div>
+    </div>
+    <div class="form-group"><label for="c-email">Email Address</label><input type="email" id="c-email" placeholder="amara@email.com"></div>
+    <div class="form-group"><label for="c-phone">Phone Number</label><input type="tel" id="c-phone" placeholder="071 234 5678"></div>
+
+    <p class="form-section-title" style="margin-top:1.5rem;">Delivery Address</p>
+    <div class="form-group"><label for="c-addr">Street Address</label><input type="text" id="c-addr" placeholder="12 Blossom Street"></div>
+    <div class="form-row-3">
+      <div class="form-group"><label for="c-city">City</label><input type="text" id="c-city" placeholder="Johannesburg"></div>
+      <div class="form-group"><label for="c-prov">Province</label><select id="c-prov"><option value="">Province</option><option>Gauteng</option><option>Western Cape</option><option>KwaZulu-Natal</option><option>Eastern Cape</option><option>Limpopo</option><option>Mpumalanga</option><option>North West</option><option>Northern Cape</option><option>Free State</option></select></div>
+      <div class="form-group"><label for="c-zip">Postal Code</label><input type="text" id="c-zip" placeholder="2000"></div>
+    </div>
+    <div class="form-group">
+      <label for="c-notes">Order Notes (optional)</label>
+      <input type="text" id="c-notes" placeholder="Colour choice, size notes, special requests...">
+    </div>
+
+    <div class="order-summary" id="checkoutSummary">
+      <p class="order-summary-title">Order Summary</p>
+      <div id="summaryItems"></div>
+      <div class="summary-total">
+        <span>Total</span>
+        <span id="summaryTotal">R0</span>
+      </div>
+    </div>
+
+    <div class="divider">Pay with</div>
+
+    <button class="payfast-btn" onclick="submitToPayFast()">
+      <span>🔒</span> Pay with PayFast (test mode)
+    </button>
+    <p class="secure-note">🔐 PayFast sandbox · South African rand · Test mode, no real payment</p>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // Keep the page offsets in step with the real header height (banner can wrap on small screens)
+  (function () {
+    var header = document.getElementById('siteHeader');
+    if (!header) return;
+    function setHeaderHeight() {
+      document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+    }
+    setHeaderHeight();
+    window.addEventListener('resize', setHeaderHeight);
+    if (window.ResizeObserver) new ResizeObserver(setHeaderHeight).observe(header);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHeaderHeight);
+  })();
+
+  // ═══════════════════════════════════════════════════════════════
+  // PAYFAST SANDBOX CONFIG  (TEST MODE ONLY, no real money moves)
+  // These are PayFast's shared public sandbox details. To use your own
+  // sandbox account, paste its Merchant ID and Merchant Key from
+  // sandbox.payfast.co.za. Never put live credentials in this file, and
+  // leave the passphrase blank in your sandbox settings (this demo does not sign requests).
+  // ═══════════════════════════════════════════════════════════════
+  const PAYFAST_SANDBOX = {
+    url: 'https://sandbox.payfast.co.za/eng/process',
+    merchant_id: '10050726',
+    merchant_key: '1e7c31cql7px5'
+  };
+
+  // ── CART STATE ──
+  // Saved in localStorage as [{ id, qty }] so it survives the trip to PayFast and back.
+  // Names, prices and photos are read from the product cards when the cart is restored.
+  const CART_KEY = 'jk_cart_v1';
+  let cart = [];
+
+  function saveCart() {
+    try {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart.map(i => ({ id: i.id, qty: i.qty }))));
+    } catch (e) { /* storage blocked or full: the cart still works for this visit */ }
+  }
+
+  function restoreCart() {
+    let saved = [];
+    try {
+      saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    } catch (e) { saved = []; }
+    if (!Array.isArray(saved)) saved = [];
+    cart = [];
+    saved.forEach(s => {
+      const id = String(s && s.id);
+      const qty = parseInt(s && s.qty, 10);
+      const card = Array.from(document.querySelectorAll('.product-card')).find(c => c.dataset.id === id);
+      if (!card || !(qty > 0) || cart.some(i => i.id === id)) return;
+      const imgEl = card.querySelector('.product-img img');
+      cart.push({
+        id: id,
+        name: card.dataset.name,
+        price: parseInt(card.dataset.price, 10),
+        qty: Math.min(qty, 99),
+        imgSrc: imgEl ? imgEl.getAttribute('src') : ''
+      });
+    });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function addToCart(btn) {
+    const card = btn.closest('.product-card');
+    const id = card.dataset.id;
+    const name = card.dataset.name;
+    const price = parseInt(card.dataset.price);
+
+    const existing = cart.find(i => i.id === id);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      const imgEl = card.querySelector('.product-img img');
+      cart.push({ id, name, price, qty: 1, imgSrc: imgEl ? imgEl.getAttribute('src') : '' });
+    }
+
+    btn.textContent = '✓ Added';
+    btn.classList.add('added');
+    setTimeout(() => { btn.textContent = 'Add to Cart'; btn.classList.remove('added'); }, 1400);
+
+    renderCart();
+    updateCartCount();
+    showToast(`✦ ${name} added to your cart`);
+  }
+
+  function renderCart() {
+    saveCart();
+    const container = document.getElementById('cartList');
+    const footer = document.getElementById('cartFooter');
+    const empty = document.getElementById('cartEmpty');
+
+    if (cart.length === 0) {
+      empty.style.display = 'flex';
+      footer.style.display = 'none';
+      container.innerHTML = '';
+      return;
+    }
+
+    empty.style.display = 'none';
+    footer.style.display = 'block';
+
+    let total = 0;
+    let html = '';
+
+    cart.forEach(item => {
+      total += item.price * item.qty;
+      html += `
+        <div class="cart-item">
+          <div class="cart-item-thumb" style="border-radius:4px; overflow:hidden;">${item.imgSrc ? `<img src="${item.imgSrc}" style="width:100%;height:100%;object-fit:cover;" alt="${item.name}" onerror="this.style.visibility='hidden'">` : ''}</div>
+          <div class="cart-item-info">
+            <p class="cart-item-name">${item.name}</p>
+            <p class="cart-item-meta">R${item.price} each</p>
+            <div class="cart-item-controls">
+              <button class="qty-btn" onclick="changeQty('${item.id}', -1)" aria-label="Decrease quantity">−</button>
+              <span class="qty-display">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty('${item.id}', 1)" aria-label="Increase quantity">+</button>
+              <button class="remove-btn" onclick="removeItem('${item.id}')" aria-label="Remove ${item.name}">✕ Remove</button>
+            </div>
+          </div>
+          <span class="cart-item-price">R${item.price * item.qty}</span>
+        </div>`;
+    });
+
+    container.innerHTML = html;
+    document.getElementById('cartSubtotal').textContent = `R${total}`;
+    document.getElementById('cartTotal').textContent = `R${total}`;
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(i => i.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) removeItem(id);
+    else { renderCart(); updateCartCount(); }
+  }
+
+  function removeItem(id) {
+    cart = cart.filter(i => i.id !== id);
+    renderCart();
+    updateCartCount();
+  }
+
+  function updateCartCount() {
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    document.getElementById('cartCount').textContent = count;
+  }
+
+  // ── CART TOGGLE ──
+  function toggleCart() {
+    const sidebar = document.getElementById('cartSidebar');
+    const overlay = document.getElementById('cartOverlay');
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('open');
+    document.body.style.overflow = sidebar.classList.contains('open') ? 'hidden' : '';
+  }
+
+  // ── CHECKOUT MODAL ──
+  function openCheckout() {
+    if (cart.length === 0) return;
+    renderCheckoutSummary();
+    document.getElementById('checkoutOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    // close cart first
+    document.getElementById('cartSidebar').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+  }
+
+  function closeCheckout() {
+    document.getElementById('checkoutOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function renderCheckoutSummary() {
+    let total = 0;
+    let html = '';
+    cart.forEach(item => {
+      total += item.price * item.qty;
+      html += `<div class="summary-item"><span>${item.name} × ${item.qty}</span><span>R${item.price * item.qty}</span></div>`;
+    });
+    document.getElementById('summaryItems').innerHTML = html;
+    document.getElementById('summaryTotal').textContent = `R${total}`;
+  }
+
+  function submitToPayFast() {
+    // Delivery details are collected so the demo feels like a real checkout. They are NOT sent
+    // anywhere or stored. The real version will send them with the cart to joyful-knots-api.
+    const first = document.getElementById('c-first').value.trim();
+    const last = document.getElementById('c-last').value.trim();
+    const email = document.getElementById('c-email').value.trim();
+    const addr = document.getElementById('c-addr').value.trim();
+    const city = document.getElementById('c-city').value.trim();
+
+    // 1. Checks before anything is sent
+    if (cart.length === 0) {
+      showToast('⚠ Your cart is empty.');
+      return;
+    }
+    // Work in cents so the total never picks up floating point rounding errors
+    const totalCents = cart.reduce((sum, i) => sum + Math.round(i.price * 100) * i.qty, 0);
+    if (!(totalCents > 0)) {
+      showToast('⚠ The order total must be more than R0.');
+      return;
+    }
+    if (!first || !last || !email || !addr || !city) {
+      showToast('⚠ Please fill in all required fields.');
+      return;
+    }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      showToast('⚠ Please enter a valid email address.');
+      return;
+    }
+    if (!/^https?:$/.test(window.location.protocol)) {
+      showToast('⚠ Open the site through a web server (or Vercel) to test checkout.');
+      return;
+    }
+
+    // 2. Build the PayFast sandbox form.
+    // NOTE: prices and the total are calculated here in the browser because this is a demo.
+    // Never trust browser prices. The real version will price every order server-side
+    // through joyful-knots-api and only then send the customer to PayFast.
+    // No passphrase or signature is added, and there is no notify_url because
+    // there is no server yet to receive PayFast's payment confirmation.
+    const itemCount = cart.reduce((sum, i) => sum + i.qty, 0);
+    const fields = {
+      merchant_id: PAYFAST_SANDBOX.merchant_id,
+      merchant_key: PAYFAST_SANDBOX.merchant_key,
+      return_url: window.location.origin + '/success.html',
+      cancel_url: window.location.origin + '/cancel.html',
+      amount: (totalCents / 100).toFixed(2),
+      item_name: 'Joyful Knots order: ' + itemCount + (itemCount === 1 ? ' item' : ' items')
+    };
+
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = PAYFAST_SANDBOX.url;
+    Object.keys(fields).forEach(name => {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = name;
+      input.value = fields[name];
+      form.appendChild(input);
+    });
+    document.body.appendChild(form);
+    form.submit();
+  }
+
+  // ── FILTER ──
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach((card, i) => {
+      const cats = card.dataset.category.split(' ');
+      const show = cat === 'all' || cats.includes(cat);
+      card.classList.toggle('hidden', !show);
+      if (show) card.style.animationDelay = (i * 0.06) + 's';
+    });
+  }
+
+  // ── URL PARAM FILTER ──
+  window.addEventListener('DOMContentLoaded', () => {
+    restoreCart();
+    renderCart();
+    updateCartCount();
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get('cat');
+    if (cat) {
+      const btn = Array.from(document.querySelectorAll('.filter-btn')).find(b => b.textContent.toLowerCase().includes(cat));
+      if (btn) filterProducts(cat, btn);
+    }
+  });
+</script>
+</body>
+</html>

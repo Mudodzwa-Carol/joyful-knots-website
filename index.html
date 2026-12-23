@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyful Knots | Crochet Couture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --ember: #C94B1A; --tangerine: #E8722A; --gold: #E8A830;
+    --blush: #F2C4A0; --dusk: #8B2E0F; --midnight: #1A0D06;
+    --cream: #FDF6EE; --warm-white: #FAF0E6;
+    --text-dark: #1A0D06; --text-mid: #5C3520;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --display: 'Bebas Neue', sans-serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--text-dark); font-family: var(--sans); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+  nav {
+    position: relative;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(253,246,238,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,75,26,0.15);
+  }
+  .nav-logo { font-family: var(--display); font-size: 1.6rem; letter-spacing: 0.08em; color: var(--ember); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-family: var(--sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--text-mid); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ember); }
+  .nav-cta { background: var(--ember); color: var(--cream) !important; padding: 0.5rem 1.4rem; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--dusk) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: var(--header-h, 5rem); background: var(--cream); position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -10%; right: -5%; width: 55%; height: 120%;
+    background: linear-gradient(160deg, #E8722A 0%, #C94B1A 40%, #8B2E0F 100%);
+    clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%); z-index: 0;
+  }
+  .hero-left { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; padding: 4rem 3rem 4rem 4rem; }
+  .hero-eyebrow { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--tangerine); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; animation: fadeUp 0.7s ease 0.1s both; }
+  .hero-eyebrow::before { content: ''; display: inline-block; width: 2rem; height: 1px; background: var(--tangerine); }
+  .hero-title { font-family: var(--display); font-size: clamp(4rem,7vw,7.5rem); line-height: 0.9; letter-spacing: 0.02em; color: var(--midnight); margin-bottom: 0.3rem; animation: fadeUp 0.7s ease 0.25s both; }
+  .hero-title span { display: block; color: var(--ember); }
+  .hero-sub { font-family: var(--serif); font-size: 1.25rem; font-style: italic; color: var(--text-mid); max-width: 380px; margin: 2rem 0 3rem; line-height: 1.7; font-weight: 300; animation: fadeUp 0.7s ease 0.4s both; }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; animation: fadeUp 0.7s ease 0.55s both; }
+  .btn-primary { background: var(--midnight); color: var(--cream); padding: 0.9rem 2.2rem; font-family: var(--sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; display: inline-block; transition: background 0.25s, transform 0.2s; border: none; cursor: pointer; }
+  .btn-primary:hover { background: var(--dusk); transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--ember); padding: 0.9rem 2.2rem; font-family: var(--sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; display: inline-block; border: 1.5px solid var(--ember); transition: all 0.25s; cursor: pointer; }
+  .btn-outline:hover { background: var(--ember); color: var(--cream); }
+  .hero-right { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 4rem 4rem 4rem 2rem; animation: fadeUp 0.7s ease 0.4s both; }
+  .hero-product-card { background: var(--warm-white); padding: 2rem; max-width: 340px; width: 100%; position: relative; box-shadow: 20px 20px 0px var(--dusk); }
+  .hero-product-img { width: 100%; aspect-ratio: 3/4; margin-bottom: 1.5rem; position: relative; overflow: hidden; }
+  .hero-product-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-badge { position: absolute; top: -1rem; right: -1rem; background: var(--gold); color: var(--midnight); padding: 1rem; width: 5rem; height: 5rem; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--sans); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.3; border-radius: 50%; }
+  .hero-product-label { font-family: var(--sans); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--tangerine); margin-bottom: 0.4rem; }
+  .hero-product-name { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; color: var(--midnight); margin-bottom: 0.2rem; }
+  .hero-product-price { font-family: var(--sans); font-size: 0.9rem; color: var(--text-mid); font-weight: 300; }
+
+  /* MARQUEE */
+  .marquee-strip { background: var(--midnight); padding: 1rem 0; overflow: hidden; white-space: nowrap; }
+  .marquee-inner { display: inline-block; animation: marquee 20s linear infinite; }
+  .marquee-inner span { font-family: var(--display); font-size: 1rem; letter-spacing: 0.15em; color: var(--gold); padding: 0 2rem; }
+  .marquee-inner .dot { color: var(--ember); padding: 0; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* CATEGORIES */
+  .categories { background: var(--midnight); display: grid; grid-template-columns: repeat(3,1fr); gap: 0; padding: 0; }
+  .category-card { position: relative; aspect-ratio: 3/4; overflow: hidden; cursor: pointer; text-decoration: none; display: block; }
+  .category-bg { position: absolute; inset: 0; transition: transform 0.6s ease; }
+  .cat-hats .category-bg { background: linear-gradient(170deg, rgba(232,168,48,0.55) 0%, rgba(201,75,26,0.65) 60%, rgba(139,46,15,0.85) 100%), url('images/buckhat1.jpg') center/cover no-repeat; }
+  .cat-bags .category-bg { background: linear-gradient(170deg, rgba(232,114,42,0.45) 0%, rgba(201,75,26,0.6) 50%, rgba(61,26,10,0.85) 100%), url('images/IMG_2632.jpg') center/cover no-repeat; }
+  .cat-scrunchies .category-bg { background: linear-gradient(170deg, rgba(242,196,160,0.4) 0%, rgba(232,114,42,0.6) 50%, rgba(201,75,26,0.8) 100%), url('images/IMG_2629.jpg') center/cover no-repeat; }
+  .category-card:hover .category-bg { transform: scale(1.05); }
+  .category-pattern { position: absolute; inset: 0; opacity: 0.08; background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.5) 10px, rgba(255,255,255,0.5) 11px); }
+  .category-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem; background: linear-gradient(to top, rgba(26,13,6,0.85) 0%, transparent 100%); color: var(--cream); }
+  .category-tag { font-family: var(--sans); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; display: block; }
+  .category-name { font-family: var(--display); font-size: 2.8rem; letter-spacing: 0.03em; line-height: 1; color: var(--cream); margin-bottom: 0.3rem; }
+  .category-desc { font-family: var(--serif); font-size: 0.95rem; font-style: italic; color: rgba(253,246,238,0.75); font-weight: 300; }
+  .category-arrow { position: absolute; top: 1.5rem; right: 1.5rem; width: 2.5rem; height: 2.5rem; background: rgba(253,246,238,0.15); display: flex; align-items: center; justify-content: center; border: 1px solid rgba(253,246,238,0.3); color: var(--cream); font-size: 1rem; transition: background 0.2s; }
+  .category-card:hover .category-arrow { background: var(--gold); border-color: var(--gold); color: var(--midnight); }
+
+  /* ── HAT EDIT SECTION ── */
+  .hatedit-section { background: var(--warm-white); display: grid; grid-template-columns: 1fr 1fr; gap: 0; min-height: 600px; }
+  .hatedit-visual { background: linear-gradient(135deg, #E8A830 0%, #E8722A 35%, #C94B1A 65%, #8B2E0F 100%); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 4rem; }
+  .hatedit-visual::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(-45deg, transparent, transparent 15px, rgba(255,255,255,0.04) 15px, rgba(255,255,255,0.04) 16px); }
+  .hatedit-big-text { font-family: var(--display); font-size: 7rem; line-height: 0.85; letter-spacing: 0.03em; color: rgba(253,246,238,0.1); position: absolute; bottom: 1rem; right: 1rem; text-align: right; pointer-events: none; user-select: none; }
+
+  /* HAT SLIDESHOW */
+  .hat-slideshow { position: relative; z-index: 1; width: 420px; height: 530px; }
+  .hat-slide { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.8s ease, transform 0.8s ease; transform: translateY(12px); pointer-events: none; }
+  .hat-slide.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .hat-frame { width: 400px; height: 400px; border-radius: 50%; background: rgba(253,246,238,0.12); border: 2px solid rgba(253,246,238,0.3); display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 1rem; position: relative; }
+  .hat-svg { width: 140px; height: 140px; }
+  .hat-label { font-family: var(--display); font-size: 1.1rem; letter-spacing: 0.1em; color: rgba(253,246,238,0.9); text-align: center; }
+  .hat-sublabel { font-family: var(--serif); font-size: 0.85rem; font-style: italic; color: rgba(253,246,238,0.6); text-align: center; margin-top: 0.2rem; font-weight: 300; }
+  .slideshow-dots { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1.5rem; position: relative; z-index: 2; }
+  .slideshow-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(253,246,238,0.3); cursor: pointer; transition: background 0.3s, transform 0.3s; border: none; padding: 0; }
+  .slideshow-dot.active { background: var(--gold); transform: scale(1.3); }
+  .slide-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(253,246,238,0.15); border: 1px solid rgba(253,246,238,0.3); color: var(--cream); width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.9rem; transition: background 0.2s; z-index: 3; }
+  .slide-arrow:hover { background: rgba(253,246,238,0.3); }
+  .slide-prev { left: -3rem; }
+  .slide-next { right: -3rem; }
+
+  .hatedit-content { padding: 5rem 4rem; display: flex; flex-direction: column; justify-content: center; }
+  .hatedit-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+  .feature-item { border-left: 2px solid var(--tangerine); padding-left: 1rem; }
+  .feature-title { font-family: var(--sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--midnight); margin-bottom: 0.2rem; }
+  .feature-desc { font-family: var(--serif); font-size: 0.95rem; font-style: italic; color: var(--text-mid); font-weight: 300; }
+
+  /* ABOUT */
+  .about-section { background: var(--cream); display: grid; grid-template-columns: 1fr 2fr; gap: 6rem; align-items: center; padding: 7rem 4rem; }
+  .stat-block { border-top: 1px solid rgba(201,75,26,0.2); padding-top: 1.5rem; }
+  .stat-number { font-family: var(--display); font-size: 3rem; color: var(--ember); line-height: 1; letter-spacing: 0.02em; }
+  .stat-label { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-mid); margin-top: 0.3rem; }
+  .about-body p { font-family: var(--serif); font-size: 1.3rem; font-weight: 300; color: var(--text-mid); line-height: 1.8; margin-bottom: 1.5rem; }
+  .about-body p strong { font-weight: 600; color: var(--midnight); font-style: italic; }
+
+  /* BULK */
+  .bulk-section { background: linear-gradient(160deg, #1A0D06 0%, #3D1A0A 50%, #1A0D06 100%); padding: 7rem 4rem; position: relative; overflow: hidden; }
+  .bulk-section::before { content: 'BULK'; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: var(--display); font-size: 20rem; color: rgba(255,255,255,0.02); pointer-events: none; user-select: none; white-space: nowrap; }
+  .bulk-inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+  .bulk-section .section-eyebrow { color: var(--gold); }
+  .bulk-section .section-title { color: var(--cream); }
+  .bulk-section .section-body { color: rgba(253,246,238,0.6); max-width: 100%; }
+  .bulk-perks { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+  .perk-item { display: flex; gap: 1rem; align-items: flex-start; padding: 1.2rem 1.5rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(232,164,48,0.2); border-left: 3px solid var(--gold); transition: background 0.2s; }
+  .perk-item:hover { background: rgba(255,255,255,0.08); }
+  .perk-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .perk-text .perk-title { font-family: var(--sans); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.25rem; }
+  .perk-text .perk-desc { font-family: var(--serif); font-size: 0.95rem; font-style: italic; color: rgba(253,246,238,0.6); font-weight: 300; }
+  .bulk-form { background: var(--cream); padding: 2.5rem; position: relative; }
+  .bulk-form::after { content: ''; position: absolute; bottom: -8px; right: -8px; width: calc(100% - 2px); height: calc(100% - 2px); border: 2px solid var(--gold); pointer-events: none; }
+  .form-title { font-family: var(--display); font-size: 1.8rem; color: var(--midnight); letter-spacing: 0.05em; margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-family: var(--sans); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-mid); margin-bottom: 0.4rem; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem 1rem; border: 1.5px solid rgba(201,75,26,0.25); background: var(--warm-white); font-family: var(--sans); font-size: 0.9rem; color: var(--midnight); outline: none; transition: border-color 0.2s; appearance: none; border-radius: 0; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--ember); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit { width: 100%; padding: 1rem; background: var(--ember); color: var(--cream); border: none; font-family: var(--sans); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; transition: background 0.25s, transform 0.15s; margin-top: 0.5rem; }
+  .form-submit:hover { background: var(--dusk); transform: translateY(-1px); }
+  .form-note { font-family: var(--serif); font-size: 0.82rem; font-style: italic; color: var(--text-mid); text-align: center; margin-top: 0.8rem; font-weight: 300; }
+
+  /* PROCESS */
+  .process-section { background: var(--warm-white); padding: 7rem 4rem; text-align: center; }
+  .process-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; margin-top: 4rem; position: relative; }
+  .process-grid::before { content: ''; position: absolute; top: 2.5rem; left: 12.5%; right: 12.5%; height: 1px; background: linear-gradient(to right, transparent, var(--tangerine), var(--gold), var(--tangerine), transparent); }
+  .process-step { padding: 0 1.5rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .step-num { width: 5rem; height: 5rem; border-radius: 50%; background: var(--ember); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 1.6rem; color: var(--cream); margin-bottom: 1.5rem; position: relative; z-index: 1; }
+  .step-title { font-family: var(--sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--midnight); margin-bottom: 0.5rem; }
+  .step-desc { font-family: var(--serif); font-size: 0.95rem; font-style: italic; color: var(--text-mid); font-weight: 300; line-height: 1.6; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--cream); padding: 7rem 4rem; }
+  .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 3rem; }
+  .testi-card { padding: 2rem; background: var(--warm-white); border-top: 3px solid var(--tangerine); }
+  .testi-quote-mark { font-family: var(--display); font-size: 5rem; color: rgba(232,114,42,0.12); line-height: 1; margin-bottom: -1rem; display: block; }
+  .testi-text { font-family: var(--serif); font-size: 1.05rem; font-style: italic; color: var(--text-mid); font-weight: 300; line-height: 1.75; margin-bottom: 1.5rem; }
+  .testi-author { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ember); }
+  .testi-role { font-family: var(--sans); font-size: 0.7rem; color: var(--text-mid); margin-top: 0.15rem; }
+
+  /* FOOTER */
+  footer { background: var(--midnight); padding: 5rem 4rem 2rem; color: rgba(253,246,238,0.6); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 4rem; }
+  .footer-brand p { font-family: var(--serif); font-size: 0.95rem; font-style: italic; font-weight: 300; line-height: 1.7; color: rgba(253,246,238,0.5); }
+  .footer-col h4 { font-family: var(--sans); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul a { font-family: var(--sans); font-size: 0.88rem; color: rgba(253,246,238,0.5); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(253,246,238,0.08); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-family: var(--sans); font-size: 0.75rem; color: rgba(253,246,238,0.3); }
+  .footer-bottom a { color: var(--gold); text-decoration: none; }
+  .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+  .social-link { width: 2.2rem; height: 2.2rem; border: 1px solid rgba(232,164,48,0.3); display: flex; align-items: center; justify-content: center; color: rgba(253,246,238,0.5); text-decoration: none; font-size: 0.8rem; transition: all 0.2s; }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(232,164,48,0.08); }
+
+  .section-eyebrow { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--tangerine); margin-bottom: 0.8rem; }
+  .section-title { font-family: var(--display); font-size: clamp(2.5rem,4vw,4rem); letter-spacing: 0.03em; line-height: 0.95; color: var(--midnight); margin-bottom: 1.5rem; }
+  .section-body { font-family: var(--serif); font-size: 1.15rem; font-weight: 300; color: var(--text-mid); line-height: 1.75; max-width: 540px; }
+
+  .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--midnight); color: var(--cream); padding: 1rem 1.5rem; border-left: 3px solid var(--gold); font-family: var(--sans); font-size: 0.88rem; z-index: 999; transform: translateY(100px); opacity: 0; transition: all 0.4s ease; pointer-events: none; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* DEMO BANNER + FIXED HEADER (banner and nav share one fixed block; JS keeps --header-h in sync) */
+  html { scroll-padding-top: var(--header-h, 6rem); }
+  .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 200; }
+  .demo-banner { background: var(--midnight); color: var(--blush); text-align: center; font-family: var(--sans); font-size: 0.74rem; font-weight: 400; letter-spacing: 0.04em; line-height: 1.45; padding: 0.45rem 1rem; }
+  .demo-banner::before { content: '\2726'; color: var(--gold); margin-right: 0.5rem; }
+
+  /* CUSTOM ORDERS */
+  .custom-section { background: var(--cream); padding: 7rem 4rem; }
+  .custom-head { max-width: 640px; margin-bottom: 3.5rem; }
+  .custom-head .section-body { margin-bottom: 2rem; }
+  .custom-gallery { columns: 4 230px; column-gap: 1.5rem; }
+  .custom-gallery figure { break-inside: avoid; margin: 0 0 1.5rem; background: var(--warm-white); padding: 0.6rem 0.6rem 0; box-shadow: 8px 8px 0 var(--blush); }
+  .custom-gallery img { width: 100%; height: auto; display: block; }
+  .custom-gallery figcaption { font-family: var(--serif); font-size: 1rem; font-style: italic; color: var(--text-mid); padding: 0.7rem 0.3rem 0.8rem; }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+<div class="demo-banner" role="note">Demo shop: checkout runs in PayFast test mode. No real payments or orders.</div>
+<nav>
+  <a class="nav-logo" href="index.html">JOYFUL KNOTS</a>
+  <ul class="nav-links">
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="#hats">Hat Edit</a></li>
+    <li><a href="#custom">Custom Orders</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#bulk" class="nav-cta">Bulk Orders</a></li>
+  </ul>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Handcrafted · Editorial · Made with Care</p>
+    <h1 class="hero-title">WEAR IT<br><span>BOLD.</span></h1>
+    <p class="hero-sub">A curated edit of our most-loved hats, bags and scrunchies. Each piece crafted to be worn like a statement. Editorial, wearable, and made with care.</p>
+    <div class="hero-actions">
+      <a href="shop.html" class="btn-primary">Shop the Edit</a>
+      <a href="#bulk" class="btn-outline">Bulk Orders</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-product-card">
+      <div class="hero-badge">Summer Hats</div>
+      <div class="hero-product-img">
+        <img src="images/buckhat1.jpg" alt="Pink and white striped crochet bucket hat held up outdoors" width="750" height="1000">
+      </div>
+      <p class="hero-product-label">Featured Hat</p>
+      <p class="hero-product-name">Soft-edge Bucket Hat</p>
+      <p class="hero-product-price">R200 · Made to Order</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-inner">
+    <span>Hats</span><span class="dot">✦</span><span>Scrunchies</span><span class="dot">✦</span><span>Bags</span><span class="dot">✦</span><span>Handcrafted</span><span class="dot">✦</span><span>Statement Pieces</span><span class="dot">✦</span><span>Made with Care</span><span class="dot">✦</span><span>Joyful Knots</span><span class="dot">✦</span>
+    <span>Hats</span><span class="dot">✦</span><span>Scrunchies</span><span class="dot">✦</span><span>Bags</span><span class="dot">✦</span><span>Handcrafted</span><span class="dot">✦</span><span>Statement Pieces</span><span class="dot">✦</span><span>Made with Care</span><span class="dot">✦</span><span>Joyful Knots</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="categories" id="shop">
+  <a class="category-card cat-hats" href="shop.html?cat=hats">
+    <div class="category-bg"></div><div class="category-pattern"></div>
+    <div class="category-arrow">↗</div>
+    <div class="category-content">
+      <span class="category-tag">Now Trending</span>
+      <h2 class="category-name">HATS</h2>
+      <p class="category-desc">Buckets, beanies &amp; beyond</p>
+    </div>
+  </a>
+  <a class="category-card cat-bags" href="shop.html?cat=bags">
+    <div class="category-bg"></div><div class="category-pattern"></div>
+    <div class="category-arrow">↗</div>
+    <div class="category-content">
+      <span class="category-tag">Everyday Luxe</span>
+      <h2 class="category-name">BAGS</h2>
+      <p class="category-desc">Chunky handbags &amp; mini bags</p>
+    </div>
+  </a>
+  <a class="category-card cat-scrunchies" href="shop.html?cat=scrunchies">
+    <div class="category-bg"></div><div class="category-pattern"></div>
+    <div class="category-arrow">↗</div>
+    <div class="category-content">
+      <span class="category-tag">The Signature</span>
+      <h2 class="category-name">SCRUNCHIES</h2>
+      <p class="category-desc">Statement-worthy hair accessories</p>
+    </div>
+  </a>
+</div>
+
+<!-- HAT EDIT SECTION -->
+<div class="hatedit-section" id="hats">
+  <div class="hatedit-visual">
+    <div class="hatedit-big-text" aria-hidden="true">SUN<br>HATS</div>
+
+    <div style="display:flex; flex-direction:column; align-items:center; position:relative; z-index:1;">
+      <div class="hat-slideshow" id="hatSlideshow" role="region" aria-label="Hat collection slideshow">
+
+        <!-- Slide 1: Soft-edge Bucket Hat -->
+        <div class="hat-slide active" id="slide-0" role="group" aria-label="Slide 1 of 4">
+          <div class="hat-frame">
+            <img src="images/buckhat1.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Pink and white striped crochet bucket hat held up outdoors" width="750" height="1000">
+          </div>
+          <p class="hat-label">SOFT-EDGE BUCKET HAT</p>
+          <p class="hat-sublabel">R200</p>
+        </div>
+
+        <!-- Slide 2: Ruffle Hat (small ruffles) -->
+        <div class="hat-slide" id="slide-1" role="group" aria-label="Slide 2 of 4">
+          <div class="hat-frame">
+            <img src="images/ruffhat1.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Green crochet bucket hat with a small ruffled brim, worn outdoors" width="750" height="1000" loading="lazy">
+          </div>
+          <p class="hat-label">RUFFLE HAT (SMALL RUFFLES)</p>
+          <p class="hat-sublabel">R220</p>
+        </div>
+
+        <!-- Slide 3: Slouchy Beanie -->
+        <div class="hat-slide" id="slide-2" role="group" aria-label="Slide 3 of 4">
+          <div class="hat-frame">
+            <img src="images/slouchyhat2.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Woman wearing a red slouchy crochet beanie" width="750" height="1000" loading="lazy">
+          </div>
+          <p class="hat-label">SLOUCHY BEANIE</p>
+          <p class="hat-sublabel">R180</p>
+        </div>
+
+        <!-- Slide 4: Cat Beanie -->
+        <div class="hat-slide" id="slide-3" role="group" aria-label="Slide 4 of 4">
+          <div class="hat-frame">
+            <img src="images/IMG_2635.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Pink and white striped crochet beanie next to a black and white one" width="762" height="1000" loading="lazy">
+          </div>
+          <p class="hat-label">CAT BEANIE</p>
+          <p class="hat-sublabel">R150</p>
+        </div>
+
+        <button class="slide-arrow slide-prev" onclick="changeSlide(-1)" aria-label="Previous hat">&#8592;</button>
+        <button class="slide-arrow slide-next" onclick="changeSlide(1)" aria-label="Next hat">&#8594;</button>
+      </div>
+
+      <div class="slideshow-dots" role="tablist" aria-label="Hat slides">
+        <button class="slideshow-dot active" onclick="goToSlide(0)" role="tab" aria-selected="true" aria-label="Soft-edge Bucket Hat"></button>
+        <button class="slideshow-dot" onclick="goToSlide(1)" role="tab" aria-selected="false" aria-label="Ruffle Hat"></button>
+        <button class="slideshow-dot" onclick="goToSlide(2)" role="tab" aria-selected="false" aria-label="Slouchy Beanie"></button>
+        <button class="slideshow-dot" onclick="goToSlide(3)" role="tab" aria-selected="false" aria-label="Cat Beanie"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hatedit-content">
+    <p class="section-eyebrow">Made for the Sun</p>
+    <h2 class="section-title">THE HAT<br>EDIT</h2>
+    <p class="section-body">Hat season never really ends in South Africa. Our crochet hats keep the sun off your face and finish off any summer outfit, and every one is hand-stitched to order in the colours you choose.</p>
+    <div class="hatedit-features">
+      <div class="feature-item"><p class="feature-title">Made to Order</p><p class="feature-desc">Pick your colourway, we'll craft it</p></div>
+      <div class="feature-item"><p class="feature-title">Custom Sizing</p><p class="feature-desc">From toddler to adult, fitted right</p></div>
+      <div class="feature-item"><p class="feature-title">Made for Shade</p><p class="feature-desc">Brims and buckets that keep the glare off</p></div>
+      <div class="feature-item"><p class="feature-title">1–3 Week Turnaround</p><p class="feature-desc">Rush orders available on request</p></div>
+    </div>
+    <div style="margin-top: 2.5rem;">
+      <a href="shop.html?cat=hats" class="btn-primary">Shop All Hats</a>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOM ORDERS -->
+<section class="custom-section" id="custom">
+  <div class="custom-head">
+    <p class="section-eyebrow">Custom Orders</p>
+    <h2 class="section-title">MADE JUST<br>FOR YOU</h2>
+    <p class="section-body">Got something specific in mind? We take custom orders too. Here are a few pieces we have made before, from tops and matching sets to plush toys. Tell us what you are picturing and we will work out the rest.</p>
+    <a href="#bulk" class="btn-primary" onclick="var s=document.getElementById('product'); if (s) s.value='Custom order';">Ask about a custom order</a>
+  </div>
+  <div class="custom-gallery">
+    <figure>
+      <img src="images/custom2.jpg" alt="Mustard crochet set with white and yellow daisy granny squares: a bucket hat, a top and shorts" width="657" height="1000" loading="lazy">
+      <figcaption>Daisy granny square set</figcaption>
+    </figure>
+    <figure>
+      <img src="images/custom1.jpg" alt="White crochet ruffle top with straps, next to a matching white scrunchie" width="1000" height="750" loading="lazy">
+      <figcaption>White ruffle top with matching scrunchie</figcaption>
+    </figure>
+    <figure>
+      <img src="images/custom3.jpg" alt="Person wearing a striped crochet tank top in teal, orange and green" width="792" height="1000" loading="lazy">
+      <figcaption>Striped crochet tank top</figcaption>
+    </figure>
+    <figure>
+      <img src="images/custom4.jpg" alt="White plush crochet bear holding a pink heart" width="530" height="1000" loading="lazy">
+      <figcaption>Plush bear with a heart</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div style="display:flex; flex-direction:column; gap:2rem;">
+    <div class="stat-block"><p class="stat-number">100%</p><p class="stat-label">Handcrafted</p></div>
+    <div class="stat-block"><p class="stat-number">3+</p><p class="stat-label">Product Categories</p></div>
+    <div class="stat-block"><p class="stat-number">∞</p><p class="stat-label">Colour Options</p></div>
+  </div>
+  <div class="about-body">
+    <p class="section-eyebrow">Our Story</p>
+    <h2 class="section-title" style="margin-bottom:2rem;">CRAFTED<br>WITH INTENT</h2>
+    <p>Joyful Knots was born from a love of <strong>making things slowly, intentionally, and beautifully</strong>. Every piece in our collection starts as yarn and ends as something you want to reach for again and again.</p>
+    <p>We don't do mass production. We do <strong>considered craft,</strong> hats that fit like they were made for you (because they were), bags that hold their shape, scrunchies that look as good in your hand as they do in your hair.</p>
+    <p>Each piece is crafted to be worn like a statement. <strong>Editorial, wearable, and made with care.</strong></p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <p class="section-eyebrow" style="text-align:center;">How It Works</p>
+  <h2 class="section-title" style="text-align:center;">FROM YARN TO YOU</h2>
+  <div class="process-grid">
+    <div class="process-step"><div class="step-num">01</div><p class="step-title">You Order</p><p class="step-desc">Choose your piece, pick your colours, and add your notes</p></div>
+    <div class="process-step"><div class="step-num">02</div><p class="step-title">We Craft</p><p class="step-desc">Your piece is hand-crocheted to order with care and precision</p></div>
+    <div class="process-step"><div class="step-num">03</div><p class="step-title">Quality Check</p><p class="step-desc">Every stitch reviewed before it leaves our hands</p></div>
+    <div class="process-step"><div class="step-num">04</div><p class="step-title">Delivered</p><p class="step-desc">Wrapped with care and on its way to you</p></div>
+  </div>
+</section>
+
+<!-- BULK ORDERS -->
+<section class="bulk-section" id="bulk">
+  <div class="bulk-inner">
+    <div>
+      <p class="section-eyebrow">Wholesale &amp; Bulk</p>
+      <h2 class="section-title">STOCK YOUR<br>SHELVES.</h2>
+      <p class="section-body">Whether you're a boutique owner, market vendor, or reseller, we offer wholesale pricing for bulk orders across all our product lines. Stock prices available on request.</p>
+      <div class="bulk-perks">
+        <div class="perk-item"><span class="perk-icon">📦</span><div class="perk-text"><p class="perk-title">Stock Pricing Available</p><p class="perk-desc">Competitive wholesale rates for resellers and boutiques</p></div></div>
+        <div class="perk-item"><span class="perk-icon">🎨</span><div class="perk-text"><p class="perk-title">Custom Colourways</p><p class="perk-desc">Brand your stock with custom colours that match your store</p></div></div>
+        <div class="perk-item"><span class="perk-icon">📋</span><div class="perk-text"><p class="perk-title">Minimum Order: 10 Units</p><p class="perk-desc">Mix and match across hats, bags, and scrunchies</p></div></div>
+        <div class="perk-item"><span class="perk-icon">🤝</span><div class="perk-text"><p class="perk-title">Ongoing Partnerships</p><p class="perk-desc">Regular restocking arrangements for established clients</p></div></div>
+      </div>
+    </div>
+    <div class="bulk-form">
+      <p class="form-title">GET A QUOTE</p>
+      <div class="form-row">
+        <div class="form-group"><label for="name">Your Name</label><input type="text" id="name" placeholder="Amara Dlamini"></div>
+        <div class="form-group"><label for="business">Business Name</label><input type="text" id="business" placeholder="The Boutique Co."></div>
+      </div>
+      <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" placeholder="you@yourboutique.co.za"></div>
+      <div class="form-row">
+        <div class="form-group"><label for="product">Product Interest</label><select id="product"><option value="">Select category</option><option>Hats</option><option>Bags</option><option>Scrunchies</option><option>Mixed Selection</option><option>Custom order</option></select></div>
+        <div class="form-group"><label for="qty">Estimated Quantity</label><select id="qty"><option value="">Select range</option><option>10–20 units</option><option>21–50 units</option><option>51–100 units</option><option>100+ units</option></select></div>
+      </div>
+      <div class="form-group"><label for="message">Additional Notes</label><textarea id="message" placeholder="Colour preferences, timeline, custom requirements..."></textarea></div>
+      <button class="form-submit" onclick="handleSubmit()">Request Stock Pricing →</button>
+      <p class="form-note">We respond to all bulk enquiries within 24 hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <p class="section-eyebrow" style="text-align:center;">Sample reviews (placeholder text)</p>
+  <h2 class="section-title" style="text-align:center; margin-bottom:0;">WORN &amp;<br>LOVED</h2>
+  <div class="testi-grid">
+    <div class="testi-card"><span class="testi-quote-mark">"</span><p class="testi-text">I ordered a bucket hat and it arrived exactly as I imagined: the colour, the fit, the texture. People stop me on the street to ask where I got it.</p><p class="testi-author">Lerato M.</p><p class="testi-role">Johannesburg</p></div>
+    <div class="testi-card"><span class="testi-quote-mark">"</span><p class="testi-text">We stocked Joyful Knots scrunchies in our boutique and they sold out in a week. Customers love that they're handmade and the quality is just exceptional.</p><p class="testi-author">Nomsa K.</p><p class="testi-role">Boutique Owner, Pretoria</p></div>
+    <div class="testi-card"><span class="testi-quote-mark">"</span><p class="testi-text">The market bag is my most-reaching-for bag. It's strong, beautiful, and I get compliments constantly. Worth every cent and then some.</p><p class="testi-author">Zanele P.</p><p class="testi-role">Cape Town</p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="index.html" style="font-size:2rem; color:var(--gold); display:block; margin-bottom:1rem;">JOYFUL KNOTS</a>
+      <p>A curated edit of our most-loved hats, bags and scrunchies. Each piece crafted to be worn like a statement. Editorial, wearable, and made with care.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram">IG</a>
+        <a href="#" class="social-link" aria-label="TikTok">TK</a>
+        <a href="#" class="social-link" aria-label="WhatsApp">WA</a>
+        <a href="#" class="social-link" aria-label="Pinterest">PT</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="shop.html?cat=hats">Hats</a></li><li><a href="shop.html?cat=bags">Bags</a></li><li><a href="shop.html?cat=scrunchies">Scrunchies</a></li><li><a href="shop.html">All Products</a></li></ul></div>
+    <div class="footer-col"><h4>Info</h4><ul><li><a href="#about">Our Story</a></li><li><a href="#hats">Hat Edit</a></li><li><a href="#custom">Custom Orders</a></li><li><a href="#">Care Guide</a></li><li><a href="#">FAQs</a></li></ul></div>
+    <div class="footer-col"><h4>Business</h4><ul><li><a href="#bulk">Bulk Orders</a></li><li><a href="#bulk">Wholesale Pricing</a></li><li><a href="#">Returns Policy</a></li><li><a href="#">Contact Us</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Joyful Knots. All rights reserved.</span>
+    <span>Handcrafted with love · <a href="#">Privacy Policy</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="alert">✦ Demo form: nothing was sent. Thanks for trying it out!</div>
+
+<script>
+  // Keep the page offsets in step with the real header height (banner can wrap on small screens)
+  (function () {
+    var header = document.getElementById('siteHeader');
+    if (!header) return;
+    function setHeaderHeight() {
+      document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+    }
+    setHeaderHeight();
+    window.addEventListener('resize', setHeaderHeight);
+    if (window.ResizeObserver) new ResizeObserver(setHeaderHeight).observe(header);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHeaderHeight);
+  })();
+
+  let currentSlide = 0;
+  const totalSlides = 4;
+  let autoTimer;
+
+  function goToSlide(n) {
+    document.getElementById('slide-' + currentSlide).classList.remove('active');
+    document.querySelectorAll('.slideshow-dot')[currentSlide].classList.remove('active');
+    document.querySelectorAll('.slideshow-dot')[currentSlide].setAttribute('aria-selected', 'false');
+    currentSlide = (n + totalSlides) % totalSlides;
+    document.getElementById('slide-' + currentSlide).classList.add('active');
+    document.querySelectorAll('.slideshow-dot')[currentSlide].classList.add('active');
+    document.querySelectorAll('.slideshow-dot')[currentSlide].setAttribute('aria-selected', 'true');
+    resetAuto();
+  }
+
+  function changeSlide(dir) { goToSlide(currentSlide + dir); }
+
+  function resetAuto() {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => changeSlide(1), 3500);
+  }
+
+  autoTimer = setInterval(() => changeSlide(1), 3500);
+
+  function handleSubmit() {
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const product = document.getElementById('product').value;
+    const qty = document.getElementById('qty').value;
+    if (!name || !email || !product || !qty) { alert('Please fill in all required fields.'); return; }
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+    document.getElementById('name').value = '';
+    document.getElementById('business').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('product').value = '';
+    document.getElementById('qty').value = '';
+    document.getElementById('message').value = '';
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
